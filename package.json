@@ -4,16 +4,17 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "ingest": "node src/ingest.js",
+    "search": "node src/search.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
-    "pdf-parse": "^2.4.5"
-  },
-  "devDependencies": {
-    "typescript": "^7.0.2"
+    "@google/genai": "^2.16.0",
+    "dotenv": "^17.4.2",
+    "pg": "^8.23.0",
+    "pgvector": "^0.3.0"
   }
 }
