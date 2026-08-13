@@ -8,6 +8,10 @@ import { gerarEmbedding } from "./embeddings.js";
 async function ingest() {
   await inicializarBanco();
 
+  await pool.query(`
+  TRUNCATE TABLE document_chunks RESTART IDENTITY
+  `);
+
   const documentName = "empresa.txt";
 
   const texto = fs.readFileSync(
@@ -15,7 +19,7 @@ async function ingest() {
     "utf-8"
   );
 
-  const chunks = criarChunks(texto, 300, 50);
+  const chunks = criarChunks(texto, 180, 30);
 
   console.log(
     `Foram gerados ${chunks.length} chunks.`
